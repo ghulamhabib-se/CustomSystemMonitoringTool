@@ -1,0 +1,9 @@
+body{
+    background-color: black;
+    color: white;
+}
+#mainDiv{
+    background-color: salmon;
+    color: black;
+    font-size: 40px;
+}
