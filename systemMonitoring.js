@@ -1,26 +1,46 @@
 import * as fs from "node:fs/promises";
 import os from "node:os";
 import { Readline } from "node:readline/promises";
-import {GetMemInGB } from "./MemoryConvert.js";
+import { GetMemInGB } from "./MemoryConvert.js";
 
 export async function GetUserName() {
   const userInfo = os.userInfo();
   return userInfo; // is object
 }
-export async function GetServerTimeDateAtServer()
-{
-    let timeDate=new Date().toLocaleDateString();
-    return timeDate;
-}   
-export async function GetServerTime()
-{
-    let now=new Date();
-    return now.toLocaleTimeString();
+export async function GetServerTimeDateAtServer() {
+  let timeDate = new Date().toLocaleDateString();
+  return timeDate;
 }
-export async function GetNumberOfCpus() {
-  const numOfCpus = os.cpus;
-  return numOfCpus; // object;
+export async function GetServerTime() {
+  let now = new Date();
+  return now.toLocaleTimeString();
 }
+// import os from "node:os";
+
+export async function GetCpuInformation() {
+  const cpus = os.cpus();
+
+  // Destructure properties for every single core
+  const cores = cpus.map(({ model, speed, times }, index) => ({
+    core: index + 1,
+    model: model.trim(),
+    speedMHz: speed,
+    times: {
+      user: times.user,
+      nice: times.nice,
+      sys: times.sys,
+      idle: times.idle,
+      irq: times.irq,
+    },
+  }));
+
+  return {
+    totalCores: cpus.length,
+    architecture: os.arch(),
+    cores,
+  };
+}
+
 export async function GetRamUsage() {
   const totalRam = os.totalmem();
   const freeRam = os.freemem();

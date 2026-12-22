@@ -5,6 +5,10 @@ import {
   GetNameOfCurrentOs,
   GetServerTime,
   GetServerTimeDateAtServer,
+  GetHostName,
+  GetHomeDir,
+  GetUserName,
+  GetCpuInformation
 } from "./systemMonitoring.js";
 
 const myLogger = new LogMonitor();
@@ -18,23 +22,31 @@ async function getSystemInfo() {
   const serverDt = await GetServerTimeDateAtServer();
   //   console.log('Installed OS:', installedOs);
   const sTime = await GetServerTime();
+  const hName = await GetHostName();
+  const hDir = await GetHomeDir();
+  const uName = (await GetUserName()).username;
+  const cpuInfo=await   GetCpuInformation();
   return {
     now: Date.now(),
     platform: os.platform(),
-    uptimeSeconds: Math.floor(os.uptime()/(60*60)),
+    uptimeSeconds: Math.floor(os.uptime() / (60 * 60)),
     freeMemMB: Math.round(freeMem / 1024 / 1024),
     totalMemMB: Math.round(totalMem / 1024 / 1024),
     usedMemPercent: (((totalMem - freeMem) / totalMem) * 100).toFixed(1),
     loadAvg: os.loadavg()[0].toFixed(2), // 1-minute load average
     currOs: installedOs,
     serverDt: serverDt,
-    serverTime: sTime
+    serverTime: sTime,
+    hostName: hName,
+    homeDir: hDir,
+    userName:uName,
+    cpuInformation:cpuInfo
   };
 }
 
 const server = http.createServer(async (req, res) => {
   if (req.url === "/home") {
-    console.log("log");
+    // console.log("log");
     // 1. Send SSE headers (required for live streaming)
     res.writeHead(200, {
       "Content-Type": "text/event-stream",
