@@ -1,59 +1,49 @@
-
+import * as fs from "node:fs/promises";
 import os from "node:os";
-import { GetMemInGB } from "./MemoryConvert.js";
+import { Readline } from "node:readline/promises";
+import {GetMemInGB } from "./MemoryConvert.js";
 
 export async function GetUserName() {
-  return os.userInfo();
+  const userInfo = os.userInfo();
+  return userInfo; // is object
 }
-
-export async function GetServerTimeDateAtServer() {
-  return new Date().toLocaleDateString();
+export async function GetServerTimeDateAtServer()
+{
+    let timeDate=new Date().toLocaleDateString();
+    return timeDate;
+}   
+export async function GetServerTime()
+{
+    let now=new Date();
+    return now.toLocaleTimeString();
 }
-
-export async function GetServerTime() {
-  return new Date().toLocaleTimeString();
-}
-
 export async function GetNumberOfCpus() {
-  return os.cpus();
+  const numOfCpus = os.cpus;
+  return numOfCpus; // object;
 }
-
 export async function GetRamUsage() {
-  const totalRam = GetMemInGB(os.totalmem());
-  const freeRam = GetMemInGB(os.freemem());
-
-  return {
-    totalRam,
-    freeRam,
-    usedRam: totalRam - freeRam,
-    usedPercentage: ((totalRam - freeRam) / totalRam) * 100
-  };
+  const totalRam = os.totalmem();
+  const freeRam = os.freemem();
+  const totalInGB = GetMemInGB(totalRam);
+  const totalFreeInGb = GetMemInGB(freeRam);
+  return totalInGB - totalFreeInGb;
 }
-
 export async function GetSystemArchintecture() {
-  return os.arch();
+  const sysArchintect = os.arch();
+  return sysArchintect;
 }
-
 export async function GetSystemUptime() {
-  return os.uptime();
+  const uptime = os.uptime();
 }
-
 export async function GetHostName() {
   return os.hostname();
 }
-
 export async function GetHomeDir() {
   return os.homedir();
 }
-
 export async function GetNetwork() {
-  return os.networkInterfaces();
+  const netWorkInfo = os.networkInterfaces();
 }
-
 export async function GetNameOfCurrentOs() {
   return os.type();
-}
-
-export async function GetPlatform() {
-  return os.platform();
 }
