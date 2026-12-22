@@ -44,9 +44,18 @@ export async function GetCpuInformation() {
 export async function GetRamUsage() {
   const totalRam = os.totalmem();
   const freeRam = os.freemem();
+
   const totalInGB = GetMemInGB(totalRam);
   const totalFreeInGb = GetMemInGB(freeRam);
-  return totalInGB - totalFreeInGb;
+  const usedMem = Number((totalInGB - totalFreeInGb).toFixed(2));
+
+  console.log("Total RAM (GB):", totalInGB);
+
+  return {
+    totalInGB,
+    totalFreeInGb,
+    usedMem,
+  };
 }
 export async function GetSystemArchintecture() {
   const sysArchintect = os.arch();
@@ -62,7 +71,14 @@ export async function GetHomeDir() {
   return os.homedir();
 }
 export async function GetNetwork() {
-  const netWorkInfo = os.networkInterfaces();
+  const interfaces = os.networkInterfaces();
+
+  // Flatten all interfaces and find the active external IPv4 connection
+  const activeIPv4 = Object.values(interfaces)
+    .flat()
+    .find((details) => details.family === "IPv4" && !details.internal);
+
+  return activeIPv4 || {};
 }
 export async function GetNameOfCurrentOs() {
   return os.type();

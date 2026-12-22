@@ -1,33 +1,339 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>About - Server Monitoring Tool</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About | ServerMonitor</title>
+
+    <link rel="stylesheet" href="./about.css">
 </head>
-<body style="margin: 0; font-family: Arial, sans-serif; background-color: #0f172a; color: #f8fafc;">
 
-  <!-- Navbar -->
-  <nav style="display: flex; justify-content: space-between; align-items: center; background-color: #1e293b; padding: 16px 24px; border-bottom: 1px solid #334155;">
-    <div style="color: #ffffff; font-size: 20px; font-weight: bold;">
-      ServerMonitor
-    </div>
-    <div style="display: flex; gap: 20px;">
-      <a href="./index.html" style="color: #ffffff; text-decoration: none; font-size: 16px;">Home</a>
-      <a href="./about.html" style="color: #ffffff; text-decoration: none; font-size: 16px;">About</a>
-    </div>
-  </nav>
+<body>
 
-  <!-- About Section -->
-  <div style="max-width: 700px; margin: 48px auto; padding: 24px; background-color: #1e293b; border-radius: 8px; border: 1px solid #334155;">
-    <h1 style="margin-top: 0; font-size: 24px; color: #38bdf8;">About This Tool</h1>
-    <p style="font-size: 16px; line-height: 1.6; color: #e2e8f0;">
-      ServerMonitor is a lightweight Node.js utility designed to track and inspect your server's health in real time. Using built-in Node.js modules, it collects key operating system details, monitors memory and CPU performance, and formats structured system logs for quick debugging.
-    </p>
-    <p style="font-size: 16px; line-height: 1.6; color: #e2e8f0; margin-bottom: 0;">
-      Whether you are running a local development server or checking production uptime, this tool gives you a clean, zero-dependency way to stay informed about what is happening under the hood.
-    </p>
-  </div>
+    <nav class="navbar">
+
+        <div class="brand">
+            <span class="brand-icon">S</span>
+            Server<span>Monitor</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="./index.html">Dashboard</a>
+            <a href="./about.html" class="active">About</a>
+        </div>
+
+        <div class="live-status">
+            <span class="live-dot"></span>
+            NODE.JS PROJECT
+        </div>
+
+    </nav>
+
+    <main class="container">
+
+        <!-- Hero -->
+
+        <section class="hero">
+
+            <p class="eyebrow">ABOUT THE PROJECT / 01</p>
+
+            <h1>
+                Understanding Your Server,
+                <span>One Metric at a Time.</span>
+            </h1>
+
+            <p class="hero-description">
+                ServerMonitor is a lightweight real-time system monitoring
+                application developed using Node.js. It collects operating
+                system information, monitors system resources, and streams
+                live server statistics to a web-based dashboard.
+            </p>
+
+            <div class="hero-actions">
+
+                <a
+                    href="./index.html"
+                    class="primary-button">
+                    Explore Dashboard
+                </a>
+
+                <a
+                    href="https://github.com/ghulamhabib-se/CustomSystemMonitoringTool"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="secondary-button">
+                    View GitHub Repository ↗
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- Project Overview -->
+
+        <section class="section">
+
+            <div class="section-heading">
+                <h2>Project Overview</h2>
+                <span>02</span>
+            </div>
+
+            <div class="overview-card">
+
+                <p>
+                    Modern applications require continuous monitoring
+                    of server resources to understand system performance
+                    and availability.
+                </p>
+
+                <p>
+                    ServerMonitor addresses this requirement by using
+                    Node.js built-in modules to retrieve information
+                    about the host operating system, processor,
+                    memory, network interfaces, and server environment.
+                </p>
+
+                <p>
+                    Instead of repeatedly requesting information from
+                    the server, the application uses Server-Sent Events
+                    (SSE) to establish a persistent connection and
+                    continuously push updated statistics to the frontend.
+                </p>
+
+                <p>
+                    The frontend receives these updates and presents
+                    them in a structured monitoring dashboard.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Features -->
+
+        <section class="section">
+
+            <div class="section-heading">
+                <h2>Core Features</h2>
+                <span>03</span>
+            </div>
+
+            <div class="feature-grid">
+
+                <div class="feature-card">
+                    <div class="feature-icon yellow">01</div>
+                    <h3>System Information</h3>
+                    <p>
+                        Retrieves hostname, username, operating system,
+                        architecture, home directory, and system uptime.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon blue">02</div>
+                    <h3>CPU Monitoring</h3>
+                    <p>
+                        Collects CPU core count, processor model,
+                        frequency, and CPU time information.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon yellow">03</div>
+                    <h3>Memory Monitoring</h3>
+                    <p>
+                        Calculates total, available, and used RAM
+                        and displays memory utilization.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon blue">04</div>
+                    <h3>Network Information</h3>
+                    <p>
+                        Retrieves network interface information,
+                        including IP addresses, MAC addresses,
+                        and subnet masks.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon yellow">05</div>
+                    <h3>Real-Time Updates</h3>
+                    <p>
+                        Uses Server-Sent Events to continuously
+                        stream server statistics to the frontend.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon blue">06</div>
+                    <h3>Memory Alerts</h3>
+                    <p>
+                        Highlights high memory consumption with
+                        a visual warning when used RAM exceeds
+                        the configured 12 GB threshold.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Technologies -->
+
+        <section class="section">
+
+            <div class="section-heading">
+                <h2>Technology Stack</h2>
+                <span>04</span>
+            </div>
+
+            <div class="technology-grid">
+
+                <div class="technology-card">
+                    <span>JS</span>
+                    <div>
+                        <h3>JavaScript</h3>
+                        <p>Application programming language</p>
+                    </div>
+                </div>
+
+                <div class="technology-card">
+                    <span>Node</span>
+                    <div>
+                        <h3>Node.js</h3>
+                        <p>Backend runtime environment</p>
+                    </div>
+                </div>
+
+                <div class="technology-card">
+                    <span>OS</span>
+                    <div>
+                        <h3>Node.js OS Module</h3>
+                        <p>Operating system information</p>
+                    </div>
+                </div>
+
+                <div class="technology-card">
+                    <span>HTTP</span>
+                    <div>
+                        <h3>Node.js HTTP Module</h3>
+                        <p>HTTP server and SSE connection</p>
+                    </div>
+                </div>
+
+                <div class="technology-card">
+                    <span>SSE</span>
+                    <div>
+                        <h3>Server-Sent Events</h3>
+                        <p>Live server-to-client communication</p>
+                    </div>
+                </div>
+
+                <div class="technology-card">
+                    <span>CSS</span>
+                    <div>
+                        <h3>HTML & CSS</h3>
+                        <p>Frontend structure and styling</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Architecture -->
+
+        <section class="section">
+
+            <div class="section-heading">
+                <h2>How It Works</h2>
+                <span>05</span>
+            </div>
+
+            <div class="architecture">
+
+                <div class="architecture-step">
+                    <span>01</span>
+                    <h3>Operating System</h3>
+                    <p>
+                        Node.js accesses system information through
+                        its built-in OS module.
+                    </p>
+                </div>
+
+                <div class="architecture-arrow">↓</div>
+
+                <div class="architecture-step">
+                    <span>02</span>
+                    <h3>Monitoring Services</h3>
+                    <p>
+                        Individual functions collect CPU, RAM,
+                        network, and server information.
+                    </p>
+                </div>
+
+                <div class="architecture-arrow">↓</div>
+
+                <div class="architecture-step">
+                    <span>03</span>
+                    <h3>HTTP & SSE Server</h3>
+                    <p>
+                        The backend combines the collected
+                        information into JSON and streams it
+                        through a persistent SSE connection.
+                    </p>
+                </div>
+
+                <div class="architecture-arrow">↓</div>
+
+                <div class="architecture-step">
+                    <span>04</span>
+                    <h3>Web Dashboard</h3>
+                    <p>
+                        JavaScript receives the events and
+                        updates the monitoring interface.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- GitHub -->
+
+        <section class="github-section">
+
+            <p class="eyebrow">OPEN SOURCE / PROJECT SOURCE</p>
+
+            <h2>Explore the Source Code</h2>
+
+            <p>
+                Interested in understanding the implementation
+                or contributing to the project? Explore the
+                source code on GitHub.
+            </p>
+
+            <a
+                href="https://github.com/ghulamhabib-se/CustomSystemMonitoringTool"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="github-button">
+                View Repository on GitHub ↗
+            </a>
+
+        </section>
+
+        <footer>
+            SERVERMONITOR <span>•</span> BUILT WITH NODE.JS
+            <p>Real-Time System Monitoring Project</p>
+        </footer>
+
+    </main>
 
 </body>
 </html>

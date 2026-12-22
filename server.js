@@ -8,7 +8,9 @@ import {
   GetHostName,
   GetHomeDir,
   GetUserName,
-  GetCpuInformation
+  GetCpuInformation,
+  GetRamUsage,
+  GetNetwork,
 } from "./systemMonitoring.js";
 
 const myLogger = new LogMonitor();
@@ -25,7 +27,11 @@ async function getSystemInfo() {
   const hName = await GetHostName();
   const hDir = await GetHomeDir();
   const uName = (await GetUserName()).username;
-  const cpuInfo=await   GetCpuInformation();
+  const cpuInfo = await GetCpuInformation();
+  const { totalInGB, totalFreeInGb, usedMem } = await GetRamUsage();
+  const { address, netmask, mac } = await GetNetwork();
+  console.log({ address, netmask, mac });
+
   return {
     now: Date.now(),
     platform: os.platform(),
@@ -39,8 +45,15 @@ async function getSystemInfo() {
     serverTime: sTime,
     hostName: hName,
     homeDir: hDir,
-    userName:uName,
-    cpuInformation:cpuInfo
+    userName: uName,
+    cpuInformation: cpuInfo,
+    totalRam: totalInGB,
+    freeRam: totalFreeInGb,
+    usedRam: usedMem,
+    // net work
+    ipAddress: address,
+    macAddress: mac,
+    subNetMask: netmask,
   };
 }
 

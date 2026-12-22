@@ -1,41 +1,231 @@
+
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
-    <link rel="stylesheet" href="./style.css" />
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ServerMonitor | Dashboard</title>
+
+    <link rel="stylesheet" href="./style.css">
     <script src="./index.js" defer></script>
-  </head>
-  <body>
-    <nav
-      style="
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        background-color: #1e293b;
-        padding: 16px 24px;
-        font-family: Arial, sans-serif;
-      "
-    >
-      <div style="color: #ffffff; font-size: 20px; font-weight: bold">
-        ServerMonitor
-      </div>
-      <div style="display: flex; gap: 20px">
-        <a
-          href="./index.html"
-          style="color: #ffffff; text-decoration: none; font-size: 16px"
-          >Home</a
-        >
-        <a
-          href="./about.html"
-          style="color: #ffffff; text-decoration: none; font-size: 16px"
-          >About</a
-        >
-      </div>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="brand">
+            <span class="brand-icon">S</span>
+            Server<span>Monitor</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="./index.html" class="active">Dashboard</a>
+            <a href="./about.html">About</a>
+        </div>
+
+        <div class="live-status">
+            <span class="live-dot"></span>
+            LIVE MONITORING
+        </div>
     </nav>
 
-    <h1>This is my Custom Grafana Tool to Server Monitoring</h1>
-    <div id="mainDiv"></div>
-  </body>
+    <main class="dashboard">
+
+        <header class="page-header">
+            <div>
+                <p class="eyebrow">INFRASTRUCTURE / OVERVIEW</p>
+                <h1>System <span>Dashboard</span></h1>
+                <p class="subtitle">
+                    Real-time server performance and system information.
+                </p>
+            </div>
+
+            <div class="server-clock">
+                <span>SERVER TIME</span>
+                <h2 id="serverTime">--:--:--</h2>
+                <p id="serverDate">Loading date...</p>
+            </div>
+        </header>
+
+        <!-- Network Information -->
+
+        <section class="section">
+            <div class="section-heading">
+                <h2>Network Information</h2>
+                <span class="section-number">01</span>
+            </div>
+
+            <div class="card-grid three-columns">
+
+                <div class="info-card">
+                    <span class="card-label">IP ADDRESS</span>
+                    <h3 id="ipAddress">Loading...</h3>
+                    <p>Server network address</p>
+                </div>
+
+                <div class="info-card">
+                    <span class="card-label">MAC ADDRESS</span>
+                    <h3 id="macAddress">Loading...</h3>
+                    <p>Network hardware identifier</p>
+                </div>
+
+                <div class="info-card">
+                    <span class="card-label">SUBNET MASK</span>
+                    <h3 id="subNetMask">Loading...</h3>
+                    <p>Network subnet configuration</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Server Information -->
+
+        <section class="section">
+            <div class="section-heading">
+                <h2>Server Information</h2>
+                <span class="section-number">02</span>
+            </div>
+
+            <div class="card-grid three-columns">
+
+                <div class="info-card">
+                    <span class="card-label">HOSTNAME</span>
+                    <h3 id="hostName">Loading...</h3>
+                </div>
+
+                <div class="info-card">
+                    <span class="card-label">USERNAME</span>
+                    <h3 id="userName">Loading...</h3>
+                </div>
+
+                <div class="info-card">
+                    <span class="card-label">OPERATING SYSTEM</span>
+                    <h3 id="currOs">Loading...</h3>
+                </div>
+
+                <div class="info-card wide-card">
+                    <span class="card-label">WORKING DIRECTORY</span>
+                    <h3 id="homeDir">Loading...</h3>
+                </div>
+
+                <div class="info-card">
+                    <span class="card-label">ARCHITECTURE</span>
+                    <h3 id="architecture">Loading...</h3>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Uptime -->
+
+        <section class="section">
+            <div class="section-heading">
+                <h2>Server Availability</h2>
+                <span class="section-number">03</span>
+            </div>
+
+            <div class="card-grid">
+                <div class="info-card uptime-card">
+                    <span class="card-label">SYSTEM UPTIME</span>
+                    <h3 id="uptime">0 Hours</h3>
+                    <p>Time since the operating system started</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- RAM -->
+
+        <section class="section">
+            <div class="section-heading">
+                <h2>Memory Monitoring</h2>
+                <span class="section-number">04</span>
+            </div>
+
+            <div class="card-grid three-columns">
+
+                <div class="info-card">
+                    <span class="card-label">TOTAL RAM</span>
+                    <h3 id="totalRam">0 GB</h3>
+                </div>
+
+                <div class="info-card">
+                    <span class="card-label">FREE RAM</span>
+                    <h3 id="freeRam">0 GB</h3>
+                </div>
+
+                <div class="info-card" id="usedRamCard">
+                    <span class="card-label">USED RAM</span>
+                    <h3 id="usedRam">0 GB</h3>
+                    <p id="ramStatus">Memory usage normal</p>
+                </div>
+
+            </div>
+
+            <div class="memory-panel" id="memoryPanel">
+                <div class="memory-heading">
+                    <span>Memory utilization</span>
+                    <strong id="ramPercentage">0%</strong>
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-fill" id="ramProgress"></div>
+                </div>
+
+                <p id="memoryMessage">
+                    Monitoring server memory...
+                </p>
+            </div>
+        </section>
+
+        <!-- CPU at the end -->
+
+        <section class="section">
+            <div class="section-heading">
+                <h2>CPU Information</h2>
+                <span class="section-number">05</span>
+            </div>
+
+            <div class="cpu-summary">
+                <div>
+                    <span class="card-label">TOTAL CPU CORES</span>
+                    <h2 id="totalCores">0</h2>
+                </div>
+
+                <div>
+                    <span class="card-label">CPU ARCHITECTURE</span>
+                    <h2 id="cpuArchitecture">--</h2>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>CORE</th>
+                            <th>MODEL</th>
+                            <th>SPEED</th>
+                            <th>USER TIME</th>
+                            <th>SYSTEM TIME</th>
+                            <th>IDLE TIME</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="cpuTableBody">
+                        <tr>
+                            <td colspan="6">Waiting for CPU information...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer>
+            SERVERMONITOR <span>•</span> REAL-TIME INFRASTRUCTURE MONITORING
+            <p>Powered by Node.js and Server-Sent Events</p>
+        </footer>
+
+    </main>
+
+</body>
 </html>

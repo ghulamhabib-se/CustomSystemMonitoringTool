@@ -1,12 +1,16 @@
+function MemRound(mem)
+{
+    return Math.round(mem);
+}
 export function GetMemInByte(mem)
 {
     return mem/1024;
 }
 export function GetMemInMB(mem)
 {
-    GetMemInByte(mem)/1024;
+    return GetMemInByte(mem)/1024;
 }
 export function GetMemInGB(mem)
 {
-    return GetMemInMB(mem)/1024;
+    return MemRound(Number(GetMemInMB(mem)/1024));
 }

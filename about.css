@@ -1,0 +1,438 @@
+
+:root {
+    --background: #090909;
+    --surface: #141414;
+    --yellow: #facc15;
+    --blue: #38bdf8;
+    --text: #f5f5f5;
+    --muted: #999999;
+    --border: #292929;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Navigation */
+
+.navbar {
+    min-height: 75px;
+    padding: 0 6%;
+    background: #101010;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.brand > span:last-child {
+    color: var(--yellow);
+}
+
+.brand-icon {
+    background: var(--yellow);
+    color: black;
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    border-radius: 7px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--yellow);
+}
+
+.live-status {
+    color: var(--blue);
+    font-size: 11px;
+    letter-spacing: 1px;
+    font-weight: bold;
+}
+
+.live-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: #22c55e;
+    border-radius: 50%;
+    margin-right: 7px;
+}
+
+/* Main Container */
+
+.container {
+    max-width: 1200px;
+    width: 90%;
+    margin: auto;
+}
+
+/* Hero */
+
+.hero {
+    padding: 90px 0 75px;
+    border-bottom: 1px solid var(--border);
+}
+
+.eyebrow {
+    color: var(--yellow);
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+.hero h1 {
+    max-width: 850px;
+    font-size: clamp(35px, 6vw, 58px);
+    line-height: 1.2;
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    color: var(--blue);
+}
+
+.hero-description {
+    max-width: 750px;
+    color: var(--muted);
+    line-height: 1.9;
+    font-size: 15px;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 30px;
+}
+
+.primary-button,
+.secondary-button,
+.github-button {
+    display: inline-block;
+    padding: 14px 22px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.primary-button {
+    background: var(--yellow);
+    color: black;
+}
+
+.primary-button:hover {
+    background: #eab308;
+}
+
+.secondary-button {
+    color: var(--blue);
+    border: 1px solid var(--blue);
+}
+
+.secondary-button:hover {
+    background: #082f49;
+}
+
+/* Sections */
+
+.section {
+    margin: 55px 0;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 15px;
+    margin-bottom: 22px;
+}
+
+.section-heading h2 {
+    font-size: 21px;
+}
+
+.section-heading span {
+    color: var(--yellow);
+    font-weight: bold;
+}
+
+/* Overview */
+
+.overview-card {
+    padding: 28px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--blue);
+    border-radius: 8px;
+}
+
+.overview-card p {
+    color: #c5c5c5;
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 15px;
+}
+
+.overview-card p:last-child {
+    margin-bottom: 0;
+}
+
+/* Feature Cards */
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.feature-card {
+    padding: 25px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    transition: 0.2s;
+}
+
+.feature-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--blue);
+}
+
+.feature-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    font-size: 13px;
+    font-weight: bold;
+    border-radius: 7px;
+    margin-bottom: 20px;
+}
+
+.feature-icon.yellow {
+    color: var(--yellow);
+    background: #3b320b;
+}
+
+.feature-icon.blue {
+    color: var(--blue);
+    background: #082f49;
+}
+
+.feature-card h3 {
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.feature-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* Technology Grid */
+
+.technology-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.technology-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.technology-card > span {
+    min-width: 50px;
+    height: 45px;
+    display: grid;
+    place-items: center;
+    background: #082f49;
+    color: var(--blue);
+    font-size: 11px;
+    font-weight: bold;
+    border-radius: 6px;
+}
+
+.technology-card h3 {
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.technology-card p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* Architecture */
+
+.architecture {
+    background: var(--surface);
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.architecture-step {
+    padding: 20px;
+    border-left: 2px solid var(--blue);
+    background: #191919;
+    border-radius: 0 7px 7px 0;
+}
+
+.architecture-step > span {
+    color: var(--yellow);
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.architecture-step h3 {
+    font-size: 16px;
+    margin: 10px 0;
+}
+
+.architecture-step p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.architecture-arrow {
+    color: var(--blue);
+    font-size: 23px;
+    padding: 7px 20px;
+}
+
+/* GitHub */
+
+.github-section {
+    text-align: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 55px 25px;
+    margin: 65px 0;
+}
+
+.github-section h2 {
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.github-section > p:not(.eyebrow) {
+    max-width: 600px;
+    margin: 0 auto;
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.github-button {
+    margin-top: 25px;
+    background: var(--blue);
+    color: #07111a;
+}
+
+.github-button:hover {
+    background: #0ea5e9;
+}
+
+/* Footer */
+
+footer {
+    border-top: 1px solid var(--border);
+    padding: 30px 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+footer span {
+    color: var(--yellow);
+}
+
+footer p {
+    margin-top: 10px;
+    letter-spacing: normal;
+}
+
+/* Responsive */
+
+@media (max-width: 800px) {
+    .feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero {
+        padding: 65px 0;
+    }
+}
+
+@media (max-width: 550px) {
+    .navbar {
+        padding: 15px 5%;
+        flex-wrap: wrap;
+    }
+
+    .nav-links {
+        gap: 15px;
+    }
+
+    .live-status {
+        width: 100%;
+    }
+
+    .feature-grid,
+    .technology-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 35px;
+    }
+
+    .github-section h2 {
+        font-size: 23px;
+    }
+}
